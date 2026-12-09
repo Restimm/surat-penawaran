@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="App">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/app surat.zip!/" />
+      <root url="jar://$PROJECT_DIR$/index.zip!/" />
+      <root url="jar://$PROJECT_DIR$/APK Surat Penawaran.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

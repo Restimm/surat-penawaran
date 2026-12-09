@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surat Penawaran - PT Woo Il Indonesia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="form">
+
+<div class="top">
+  <h1>Surat Penawaran – PT Woo Il Indonesia</h1>
+  <button class="btn" id="bNew">Surat baru</button>
+  <button class="btn" id="bSave">Simpan</button>
+  <button class="btn pri" id="bPrint">Unduh PDF</button>
+</div>
+
+<div class="tabs">
+  <button class="btn on" data-t="form">Isi data</button>
+  <button class="btn" data-t="preview">Pratinjau</button>
+</div>
+
+<div class="app">
+  <div class="controls">
+
+    <details class="card" open>
+      <summary>Tujuan surat (Kepada)</summary>
+      <div class="body">
+        <label>Pilih tujuan
+          <select id="selTo"></select>
+        </label>
+        <div class="row">
+          <button class="btn sm fit" id="toAdd">Tambah tujuan</button>
+          <button class="btn sm fit" id="toEdit">Ubah</button>
+          <button class="btn sm fit del" id="toDel">Hapus</button>
+        </div>
+        <div class="sub" id="toForm" hidden>
+          <div class="body body-compact">
+            <label>Nama PT / perusahaan<input id="toNama" placeholder="PT. Contoh Jaya"></label>
+            <label>Detail & lokasi (alamat, blok, kota, kode pos)<textarea id="toAlamat" placeholder="Komp. CBD Pluit Blok.E-8&#10;Jakarta Utara – 14440"></textarea></label>
+            <label>Attn. (nama penerima)<input id="toAttn" placeholder="Bu Mega"></label>
+            <div class="row">
+              <button class="btn pri sm" id="toOk">Simpan tujuan</button>
+              <button class="btn sm" id="toCancel">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>Tanggal & nomor surat</summary>
+      <div class="body">
+        <div class="row">
+          <label>Kota<input id="kota"></label>
+          <label>Tanggal<input type="date" id="tgl"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="showNo"> Tampilkan nomor surat</label>
+        <label id="noWrap">Nomor surat<input id="nomor" placeholder="001/WII/X/2026"></label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>Daftar barang</summary>
+      <div class="body">
+        <div id="items" class="items-list"></div>
+        <button class="btn" id="addItem">+ Tambah barang</button>
+        <div class="sub">
+          <div class="row row-centered">
+            <label class="check grow"><input type="checkbox" id="ppn"> Tambahkan PPN</label>
+            <label class="rate-label">Tarif<input class="rate-input" id="ppnRate" type="number" min="0" step="0.1"> %</label>
+          </div>
+          <label class="check check-spaced"><input type="checkbox" id="terb"> Tampilkan terbilang (angka dalam huruf)</label>
+        </div>
+        <div class="sum grand" id="grand"></div>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Isi surat</summary>
+      <div class="body">
+        <label>Salam pembuka<input id="salam"></label>
+        <label>Kalimat pengantar<textarea id="pembuka"></textarea></label>
+        <label>Kalimat penutup<textarea id="penutup"></textarea></label>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Tata letak surat</summary>
+      <div class="body">
+        <p class="hint">Kop surat dan gambar stempel menggunakan gambar bawaan.</p>
+        <label class="check"><input type="checkbox" id="showStamp"> Tampilkan stempel di bagian bawah surat</label>
+        <label>Lebar stempel<input type="range" id="imgW" min="80" max="420" step="10"></label>
+        <label>Margin kertas<select id="margin"><option value="2">2 cm</option><option value="2.5">2,5 cm</option><option value="3">3 cm</option><option value="3.5">3,5 cm</option><option value="4">4 cm</option><option value="4.5">4,5 cm</option><option value="5">5 cm</option></select></label>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Riwayat surat</summary>
+      <div class="body" id="hist"></div>
+    </details>
+  </div>
+
+  <div class="previewcol">
+    <div id="wrap"><div id="sheet"></div></div>
+    <p class="pgnote" id="pgInfo"></p>
+  </div>
+</div>
+
+<script src="letterhead-assets.js"></script>
+<script src="html2pdf.bundle.min.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
