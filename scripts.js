@@ -80,7 +80,7 @@ function renderSheetNow(){
   if(S.showNo&&S.nomor)h+='<div class="quote-number">No. : '+esc(S.nomor)+'</div>';
   h+='<div class="ctr">QUOTATION ( PENAWARAN HARGA)</div>';
   h+='<div>'+esc(S.salam)+'</div><div class="quote-intro">'+esc(S.pembuka)+'</div>';
-  var tableHead='<thead><tr><th class="col-no">NO</th><th>NAMA BARANG</th><th class="col-qty">JUMLAH</th><th class="col-price">HARGA/UNIT</th><th class="col-total">TOTAL<br>HARGA</th></tr></thead>';
+  var tableHead='<thead><tr><th class="col-no">NO</th><th>NAMA BARANG</th><th class="col-qty">JUMLAH</th><th class="col-price">HARGA/PCS</th><th class="col-total">TOTAL<br>HARGA</th></tr></thead>';
   var rows="";
   S.items.forEach(function(it,i){
     var t=num(it.qty)*num(it.harga);
